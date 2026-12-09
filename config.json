@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_config.schema.json",
+  "name": "lpp-vita",
+  "words": [
+    "Graphics%.initBlend",
+    "Screen%.flip",
+    "Controls%.read",
+    "SCE_CTRL_"
+  ],
+  "settings": {
+    "Lua.runtime.version": "LuaJIT",
+    "Lua.diagnostics.globals": [
+      "bit32"
+    ]
+  }
+}
