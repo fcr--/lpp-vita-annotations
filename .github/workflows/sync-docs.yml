@@ -1,0 +1,31 @@
+name: Sync lpp-vita Annotations
+
+on:
+  schedule:
+    - cron: '0 0 * * 0' # Weekly on Sunday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LuaJIT
+        run: sudo apt-get update && sudo apt-get install -y luajit
+
+      - name: Clone lpp-vita docs
+        run: git clone --depth 1 https://github.com /tmp/lpp-vita
+
+      - name: Regenerate annotations
+        run: luajit scripts/generate_annotations.lua /tmp/lpp-vita/doc library/lpp-vita.lua
+
+      - name: Commit changes if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add library/lpp-vita.lua
+          git diff --staged --quiet || (git commit -m "chore: sync annotations with upstream lpp-vita" && git push)
